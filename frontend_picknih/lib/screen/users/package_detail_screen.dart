@@ -77,7 +77,7 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
     }
     if (availableQuantity == 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Stok paket habis untuk tanggal ini')),
+        const SnackBar(content: Text('Untuk tanggal ini, stok paket habis')),
       );
       return;
     }
