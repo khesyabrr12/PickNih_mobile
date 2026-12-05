@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import db from "../config/db";
 import { validateRegister, validateLogin } from "../validator/auth.validator";
 
-// REGISTER
 export const register = async (req: Request, res: Response) => {
   try {
     const validationError = validateRegister(req.body);
@@ -31,7 +30,7 @@ export const register = async (req: Request, res: Response) => {
       });
     }
 
-    // Cari role customer
+    // mencari role customer
     const [roles] = await db.execute(
       "SELECT id FROM roles WHERE name = 'customer'",
     );
@@ -45,10 +44,9 @@ export const register = async (req: Request, res: Response) => {
       });
     }
 
-    // Hash password
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // simpan user
+    // nyimpen user
     const [result] = await db.execute(
       `INSERT INTO users 
             (role_id, name, email, password_hash, phone, address)
@@ -84,7 +82,7 @@ export const register = async (req: Request, res: Response) => {
   }
 };
 
-// LOGIN
+
 export const login = async (req: Request, res: Response) => {
   try {
     const validationError = validateLogin(req.body);
@@ -98,7 +96,7 @@ export const login = async (req: Request, res: Response) => {
 
     const { email, password } = req.body;
 
-    // Cari user berdasarkan email
+    // nyari user sesuai email
     const [users] = await db.execute(
       `SELECT users.id, users.name, users.email, users.password_hash,
                     roles.name AS role
@@ -119,7 +117,7 @@ export const login = async (req: Request, res: Response) => {
 
     const user = userData[0];
 
-    // Cek password
+    // cek password
     const passwordMatch = await bcrypt.compare(password, user.password_hash);
 
     if (!passwordMatch) {
@@ -129,7 +127,7 @@ export const login = async (req: Request, res: Response) => {
       });
     }
 
-    // Buat token JWT
+    // ngebuat token JWT
     const secret = process.env.JWT_SECRET;
 
     if (!secret) {
