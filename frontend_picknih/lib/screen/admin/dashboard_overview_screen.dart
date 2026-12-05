@@ -85,7 +85,7 @@ class _DashboardOverviewScreenState extends State<DashboardOverviewScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Halo, $_adminName',
+                      'Selamat datang, $_adminName',
                       style: const TextStyle(color: AppColors.textGrey),
                     ),
                     const SizedBox(height: 4),
