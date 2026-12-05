@@ -1,0 +1,32 @@
+
+# =========================
+# BACKEND (Node.js)
+# =========================
+backend_picknih/node_modules/
+backend_picknih/dist/
+backend_picknih/coverage/
+backend_picknih/.env
+backend_picknih/.env.*
+
+# =========================
+# FRONTEND (Flutter)
+# =========================
+frontend_picknih/.dart_tool/
+frontend_picknih/build/
+frontend_picknih/.flutter-plugins
+frontend_picknih/.flutter-plugins-dependencies
+frontend_picknih/.packages
+frontend_picknih/.pub-cache/
+
+# =========================
+# IDE
+# =========================
+.idea/
+.vscode/
+
+# =========================
+# SYSTEM
+# =========================
+.DS_Store
+Thumbs.db
+*.log
