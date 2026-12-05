@@ -307,7 +307,7 @@ class _AdminItemFormScreenState extends State<AdminItemFormScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _label('Foto Barang'),
+        _label('Gambar Barang'),
         InkWell(
           onTap: _pickImage,
           borderRadius: BorderRadius.circular(18),
