@@ -718,7 +718,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final packages = snapshot.data ?? [];
           if (packages.isEmpty) {
             return const Text(
-              'Belum ada paket piknik tersedia.',
+              'Yah belum ada paket piknik tersedia.',
               style: TextStyle(fontSize: 11, color: AppColors.textGrey),
             );
           }
